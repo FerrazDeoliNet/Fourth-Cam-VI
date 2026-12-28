@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" alt="Fourth Cam VI" width="640"></p>
+
 # Fourth Cam VI-Muse
 
 A mod for the VODKA port (via VISE) that adds **first person as the game's fourth camera**: near → medium → far → first person, all on the controller's View button, like a native feature. Independent from any other camera/FOV mod — VISE is the only dependency.
