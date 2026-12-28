@@ -41,7 +41,7 @@ O script conta apertos do botão de Visão (a leitura do modo de câmera não re
 - **v1.1.0** — Adaptado ao formato novo da lente. Carregou, mas sem efeito: a lente nativa só vale para a câmera do próprio VODKA (F7), não para a do ciclo.
 - **v1.2.0-diag** — Build de diagnóstico com log por segundo dos gates, que confirmou a causa raiz.
 - **v2.0.0** — Novo mecanismo: intercepta a gravação final do FOV de cada frame na imagem do jogo (padrão único, recusa se não casar). **FOV dinâmico funcionando**: base 90°, teto 110°, piso 86°.
-- **v2.1.0** — Curva agressiva pedida pelo Jonata: aceleração forte até +20°, teto **120°**, piso **70°** em freada muito forte, base 90°.
+- **v2.1.0** — Curva agressiva pedida pelo FerrazDeoliNet: aceleração forte até +20°, teto **120°**, piso **70°** em freada muito forte, base 90°.
 - **v2.2.0** — Freada brusca: fechamento do ângulo em ~170 ms e detecção de freada 3,5× mais rápida, sem suavidade lenta.
 - **v2.3.0** — Retorno rápido ao padrão: ao soltar o freio, o FOV volta aos 90° sem demora.
 
@@ -51,4 +51,9 @@ O script conta apertos do botão de Visão (a leitura do modo de câmera não re
 - O plugin recusa atuar se o padrão do executável não casar (build diferente), em vez de mexer no lugar errado.
 - Não combine com outro mod que intercepte o mesmo FOV final (ex.: ultrawide).
 
-Por Jonata & Muse.
+## Créditos
+
+- **FerrazDeoliNet** — idealizador, testes em jogo e calibração da câmera/FOV.
+- **Muse** (assistente de IA da Meta) — colaborador: código do script e do plugin, diagnóstico e documentação.
+
+> Este mod é **vibecodado**: foi construído em parceria entre FerrazDeoliNet e Muse, iterando a partir de testes reais no jogo — cada versão nasceu de um retorno de gameplay, não de um plano fechado.

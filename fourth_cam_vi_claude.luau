@@ -1,8 +1,8 @@
 -- Fourth Cam VI-Muse v1.3
 -- Primeira pessoa nativa como etapa do ciclo do botao de Visao (VISE/VODKA).
--- Por Jonata & Muse.
+-- Por FerrazDeoliNet & Muse.
 
--- Fourth Cam VI-Muse.luau v1.3 (Muse, para Jonata)
+-- Fourth Cam VI-Muse.luau v1.3 (Muse, para FerrazDeoliNet)
 -- Primeira pessoa como etapa do ciclo do botao de Visao (View/Back/Share/Touchpad).
 -- Ciclo esperado: perto -> medio -> longe -> PRIMEIRA PESSOA -> perto...
 -- Estrategia: quando o modo atual e o mais longe (2) e o botao e apertado,
