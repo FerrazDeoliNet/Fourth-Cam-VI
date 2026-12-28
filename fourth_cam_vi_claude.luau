@@ -1,8 +1,8 @@
--- Fourth Cam VI-Muse v1.0
+-- Fourth Cam VI-Muse v1.3
 -- Primeira pessoa nativa como etapa do ciclo do botao de Visao (VISE/VODKA).
 -- Por Jonata & Muse.
 
--- Fourth Cam VI-Muse.luau v1.0 (Muse, para Jonata)
+-- Fourth Cam VI-Muse.luau v1.3 (Muse, para Jonata)
 -- Primeira pessoa como etapa do ciclo do botao de Visao (View/Back/Share/Touchpad).
 -- Ciclo esperado: perto -> medio -> longe -> PRIMEIRA PESSOA -> perto...
 -- Estrategia: quando o modo atual e o mais longe (2) e o botao e apertado,
@@ -71,11 +71,7 @@ local function view_pressed()
             return b
         end
     end
-    -- Tecla V no teclado faz o mesmo ciclo no jogo; tratamos igual.
-    local ok, down = pcall(vise.input.just_pressed, "V")
-    if ok and down == true then
-        return "V"
-    end
+    -- Tecla V fica com o jogo (ciclo padrao), sem interferencia do mod.
     return nil
 end
 
@@ -103,7 +99,7 @@ end
 vise.on_tick(function(dt)
     if not started then
         started = true
-        log("pronto v1.0 - botao de Visao inclui primeira pessoa no ciclo")
+        log("pronto v1.3 - botao de Visao inclui primeira pessoa no ciclo")
     end
     if cooldown > 0 then
         cooldown = cooldown - dt
@@ -171,5 +167,38 @@ vise.on_tick(function(dt)
             press_count = 0
             cooldown = 0.35
         end
+    end
+end)
+
+-- FOV dinamico: so em veiculo + primeira pessoa.
+-- Base 90 graus horizontais; abre com a aceleracao (cabeca jogada pra tras),
+-- fecha de leve na frenagem, teto 110 acima de 250 km/h. Suave, sem degrau.
+local dyn_timer = 0
+local dyn_prev_mps = nil
+local dyn_smooth = 90
+vise.on_tick(function(dt)
+    dyn_timer = dyn_timer + dt
+    if dyn_timer < 0.25 then return end
+    local step = dyn_timer
+    dyn_timer = 0
+    local okp, ped = pcall(vise.native.call, "PLAYER::PLAYER_PED_ID", "->h")
+    if not okp then return end
+    local okf, fp = pcall(vise.native.call, "CAMERA::_IS_IN_FULL_FIRST_PERSON_MODE", "->b")
+    local okv, veh = pcall(vise.native.call, "PED::GET_VEHICLE_PED_IS_USING", "h->h", ped)
+    if okf and fp == true and okv and type(veh) == "string" and vise.native.handle_valid(veh) then
+        local oks, mps = pcall(vise.native.call, "ENTITY::GET_ENTITY_SPEED", "h->f32", veh)
+        if not oks then return end
+        local kmh = mps * 3.6
+        local accel = 0
+        if dyn_prev_mps then accel = (mps - dyn_prev_mps) / step end
+        dyn_prev_mps = mps
+        local speed_part = 12 * math.min(kmh / 250, 1)
+        local accel_part = math.max(-4, math.min(8, accel * 1.6))
+        local target = math.max(86, math.min(110, 90 + speed_part + accel_part))
+        dyn_smooth = dyn_smooth + (target - dyn_smooth) * 0.35
+        log(string.format("dynfov kmh=%.0f accel=%.1f target=%.1f", kmh, accel, dyn_smooth))
+    else
+        dyn_prev_mps = nil
+        dyn_smooth = 90
     end
 end)
