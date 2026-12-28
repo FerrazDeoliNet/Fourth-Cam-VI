@@ -1,5 +1,69 @@
 # Fourth Cam VI-Muse
 
+A mod for the VODKA port (via VISE) that adds **first person as the game's fourth camera**: near → medium → far → first person, all on the controller's View button, like a native feature. Independent from any other camera/FOV mod — VISE is the only dependency.
+
+[Português abaixo](#português)
+
+## Features
+
+- **Camera cycle**: first person comes right after the farthest camera, on the View button. The V key stays with the game, for the standard cameras only.
+- **Dynamic FOV in vehicles** (native plugin `FourthCamFov.asi`):
+  - **90°** horizontal base in first person inside a vehicle.
+  - Opens aggressively under hard acceleration (head thrown back), up to a **120°** ceiling at very high speed + acceleration.
+  - Closes fast and sharp under hard braking, down to a **70°** floor, and returns to the 90° base without delay when you release the brake.
+  - Outside a vehicle, in third person or aiming, FOV returns to the game's default.
+- **Getting into a car** without a long black-screen transition.
+
+## Installation
+
+1. Have VISE installed in VODKA.
+2. Copy `fourth_cam_vi_claude.luau` to `%LOCALAPPDATA%\VODKA\scripts\`.
+3. Copy `FourthCamFov.asi` to `%LOCALAPPDATA%\VODKA\plugins\`.
+4. Launch the game. The script hot-reloads; the plugin loads at startup.
+
+> If the camera gets stuck in first person, check `first_person = off` in VODKA's `settings.ini` — that key forces permanent first person and fights the cycle.
+
+## Manually adjusting the cycle order
+
+The script counts View-button presses (the camera-mode native does not respond on this build). To change on which press first person kicks in, edit `fourth_cam_vi_claude.luau`, find `fallback contagem` and change the number in `if press_count >= N then` (and in the `"/N"` log). Save without BOM; VISE reloads it automatically.
+
+## Version history
+
+### Cycle script (Luau)
+- **v0.1** — First version: listens to the View button and enables native first person. The button was detected, but the camera-mode read returned empty on this build.
+- **v0.2** — Press counting as fallback: every 3 presses enters first person, the next one exits. Worked on controller, in and out of cars.
+- **v0.3–v0.9** — Attempts to aim the camera forward when entering a car (relative heading, continuous reset, delayed reset, body rotation). The door-closing animation overwrote every correction; there is no relative-heading setter on this build.
+- **v1.0** — Single camera reset 3 s after entering, no body rotation. Mod renamed to Fourth Cam VI-Muse and published in this repository.
+- **v1.1** — V key handed back to the game (standard cameras only); first person only via the View button, minimally invasive.
+- **v1.2** — Camera switching approved as perfect in testing; version protected as reference. First speed-based FOV dynamics (computed in the script).
+- **v1.3** — Acceleration-based dynamics in the script (head thrown back). The math ran, but no external route changed the lens — which led to the native plugin.
+
+### FOV plugin (FourthCamFov.asi)
+- **v1.0.0** — Native plugin adapted from GTA6Wheel's lens mechanism (MIT). Did not act: the pattern did not match VODKA build 0.9.2.
+- **v1.1.0** — Adapted to the new lens format. Loaded, but no effect: the native lens only applies to VODKA's own camera (F7), not to the cycle's.
+- **v1.2.0-diag** — Diagnostic build with per-second gate logging, which confirmed the root cause.
+- **v2.0.0** — New mechanism: intercepts the final per-frame FOV write in the game image (unique pattern, refuses to act if it does not match). **Dynamic FOV working**: 90° base, 110° ceiling, 86° floor.
+- **v2.1.0** — Aggressive curve requested by FerrazDeoliNet: hard acceleration up to +20°, **120°** ceiling, **70°** floor under very hard braking, 90° base.
+- **v2.2.0** — Sharp braking: angle closes in ~170 ms and brake detection is 3.5× faster, no slow smoothness.
+- **v2.3.0** — Fast return to base: releasing the brake brings FOV back to 90° without delay.
+
+## Notes
+
+- VISE `.luau` files must be saved **without BOM**.
+- The plugin refuses to act if the executable pattern does not match (different build), instead of poking the wrong place.
+- Do not combine with another mod that intercepts the same final FOV (e.g. ultrawide).
+
+## Credits
+
+- **FerrazDeoliNet** — concept, in-game testing and camera/FOV calibration.
+- **Muse** (Meta AI assistant) — collaborator: script and plugin code, diagnostics and documentation.
+
+> This mod is **vibe-coded**: built in partnership between FerrazDeoliNet and Muse, iterating from real in-game testing — every version came from gameplay feedback, not a fixed plan.
+
+---
+
+## Português
+
 Mod para o Port VODKA (via VISE) que adiciona a **primeira pessoa como a quarta câmera do jogo**: perto → médio → longe → primeira pessoa, tudo pelo botão de Visão do controle, como se fosse função nativa. Independente de qualquer outro mod de câmera/FOV — só depende do VISE.
 
 ## Recursos
