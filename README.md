@@ -19,9 +19,10 @@ A mod for the VODKA port (via VISE) that adds **first person as the game's fourt
 ## Installation
 
 1. Have VISE installed in VODKA.
-2. Copy `fourth_cam_vi_claude.luau` to `%LOCALAPPDATA%\VODKA\scripts\`.
-3. Copy `FourthCamFov.asi` to `%LOCALAPPDATA%\VODKA\plugins\`.
-4. Launch the game. The script hot-reloads; the plugin loads at startup.
+2. **Required:** in the game's settings, set the **View (Select) button to switch camera** instead of opening the map (the map stays available from the pause menu). The mod listens to the View button for the camera cycle; on the native scheme, where View opens the map, it will not work as intended.
+3. Copy `fourth_cam_vi_claude.luau` to `%LOCALAPPDATA%\VODKA\scripts\`.
+4. Copy `FourthCamFov.asi` to `%LOCALAPPDATA%\VODKA\plugins\`.
+5. Launch the game. The script hot-reloads; the plugin loads at startup.
 
 > If the camera gets stuck in first person, check `first_person = off` in VODKA's `settings.ini` — that key forces permanent first person and fights the cycle.
 
@@ -47,6 +48,7 @@ The script counts View-button presses (the camera-mode native does not respond o
 - **v2.0.0** — New mechanism: intercepts the final per-frame FOV write in the game image (unique pattern, refuses to act if it does not match). **Dynamic FOV working**: 90° base, 110° ceiling, 86° floor.
 - **v2.1.0** — Aggressive curve requested by FerrazDeoliNet: hard acceleration up to +20°, **120°** ceiling, **70°** floor under very hard braking, 90° base.
 - **v2.2.0** — Sharp braking: angle closes in ~170 ms and brake detection is 3.5× faster, no slow smoothness.
+- **v2.4.0** — Head/centering groundwork: the plugin now maps the camera frame's axis matrix (right/forward/up) and can rotate the view in the final frame; on entering a vehicle in first person it reads the heading deviation and applies the opposite yaw so the camera starts closer to facing forward, without the flicker of the first attempts. Known issue: centering is not yet guaranteed in every entry — if the camera starts off-center, a small stick movement fixes it. Also documented: the View/Select button must be set to switch camera (not open the map) for the cycle to work.
 - **v2.3.0** — Fast return to base: releasing the brake brings FOV back to 90° without delay.
 
 ## Notes
@@ -81,9 +83,10 @@ Mod para o Port VODKA (via VISE) que adiciona a **primeira pessoa como a quarta 
 ## Instalação
 
 1. Tenha o VISE instalado no VODKA.
-2. Copie `fourth_cam_vi_claude.luau` para `%LOCALAPPDATA%\VODKA\scripts\`.
-3. Copie `FourthCamFov.asi` para `%LOCALAPPDATA%\VODKA\plugins\`.
-4. Abra o jogo. O script carrega por hot-reload; o plugin carrega na abertura.
+2. **Obrigatório:** nas configurações do jogo, coloque o **botão de Visão (Select) para alternar a câmera** em vez de abrir o mapa (o mapa continua acessível pelo menu de pausa). O mod escuta o botão de Visão para o ciclo de câmeras; no esquema nativo, em que o Visão abre o mapa, ele não funciona como esperado.
+3. Copie `fourth_cam_vi_claude.luau` para `%LOCALAPPDATA%\VODKA\scripts\`.
+4. Copie `FourthCamFov.asi` para `%LOCALAPPDATA%\VODKA\plugins\`.
+5. Abra o jogo. O script carrega por hot-reload; o plugin carrega na abertura.
 
 > Se a câmera ficar presa em primeira pessoa, confira `first_person = off` no `settings.ini` do VODKA — essa chave força primeira pessoa permanente e briga com o ciclo.
 
@@ -109,6 +112,7 @@ O script conta apertos do botão de Visão (a leitura do modo de câmera não re
 - **v2.0.0** — Novo mecanismo: intercepta a gravação final do FOV de cada frame na imagem do jogo (padrão único, recusa se não casar). **FOV dinâmico funcionando**: base 90°, teto 110°, piso 86°.
 - **v2.1.0** — Curva agressiva pedida pelo FerrazDeoliNet: aceleração forte até +20°, teto **120°**, piso **70°** em freada muito forte, base 90°.
 - **v2.2.0** — Freada brusca: fechamento do ângulo em ~170 ms e detecção de freada 3,5× mais rápida, sem suavidade lenta.
+- **v2.4.0** — Base de cabeça/centralização: o plugin agora mapeia a matriz de eixos da câmera (direita/frente/cima) e gira a vista no frame final; ao entrar no veículo em primeira pessoa, lê o desvio de direção e aplica o giro contrário para a câmera nascer mais perto da frente, sem as flickadas das primeiras tentativas. Problema conhecido: a centralização ainda não é garantida em toda entrada — se nascer fora do centro, um toque no analógico resolve. Também documentado: o botão Visão/Select precisa estar configurado para alternar a câmera (não abrir o mapa) para o ciclo funcionar.
 - **v2.3.0** — Retorno rápido ao padrão: ao soltar o freio, o FOV volta aos 90° sem demora.
 
 ## Notas
